@@ -31,7 +31,7 @@ export const company = {
     { day: 'Zondag', hours: '24/7 spoedservice' },
   ],
   defaultKeywords:
-    'groepenkast vervangen, meterkast configurator, 3-fase groepenkast inclusief montage, laadpaal laten plaatsen, Hager groepenkast, ABB groepenkast, kookgroep inductie, elektricien NEN 1010',
+    'groepenkast vervangen, meterkast configurator, 3-fase groepenkast inclusief montage, laadpaal laten plaatsen, kookgroep inductie, aardlekschakelaar 30mA, elektricien NEN 1010',
 };
 
 export interface Service {
@@ -178,7 +178,7 @@ export const galleryImages = [
 
 export const usps = [
   { icon: 'shield', title: 'NEN 1010 & Zegelrecht', subtext: 'Elke installatie doorgemeten, gelabeld en volgens de geldende normen opgeleverd.' },
-  { icon: 'star', title: 'Hager • ABB • Eaton • EMAT', subtext: 'A-merk materiaal met 10 jaar garantie op merk en montage.' },
+  { icon: 'star', title: 'KEMA-KEUR Componenten', subtext: 'Gecertificeerd A-merk schakelmateriaal met 10 jaar garantie op kast en montage.' },
   { icon: 'evCharger', title: 'Slimme Laadpalen & P1', subtext: 'Dynamic Load Balancing op uw slimme meter: altijd optimaal laadvermogen.' },
   { icon: 'clock', title: '10 jaar installatiegarantie', subtext: '24/7 storingsdienst en een vaste contactpersoon voor al uw elektravragen.' },
 ];

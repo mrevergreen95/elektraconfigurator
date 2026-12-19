@@ -38,12 +38,6 @@ const gkZwaar = [
   { name: 'Thuisbatterij voorbereiding', sub: 'Aparte beveiligde groep voor energieopslag', price: 145, tag: 'BAT' },
   { name: 'Extra vrije reservegroep(en)', sub: 'Direct extra vrije automaten op de rail', price: 65, tag: 'RES' },
 ];
-const gkMerken = [
-  { name: 'Hager (Vision A-merk)', sub: 'Topkwaliteit en meest gekozen in Nederlandse woningen', price: 95, code: 'Hager', badge: 'Meest gekozen' },
-  { name: 'ABB (Hafonorm Busboard)', sub: 'Premium KEMA-KEUR systeem, flexibel uitbreidbaar', price: 85, code: 'ABB', badge: 'A-Merk' },
-  { name: 'Eaton (Holec System 55)', sub: 'Bewezen Nederlandse industriële betrouwbaarheid', price: 85, code: 'Eaton', badge: 'A-Merk' },
-  { name: 'EMAT / Prijsbewust KEMA-KEUR', sub: 'Scherpste prijs-kwaliteit met 10 jaar garantie', price: 0, code: 'EMAT', badge: 'Voordelig' },
-];
 const gkExtras = [
   { name: 'Overspanningsbeveiliging (SPD bliksem- & piekmodule)', price: 165 },
   { name: 'Dubbel stopcontact op DIN-rail (voor modem / glasvezel)', price: 65 },
@@ -110,17 +104,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       <div class="w-full aspect-[16/9] bg-slate-900 relative overflow-hidden select-none" data-studio-canvas></div>
 
       <div class="bg-slate-50 border-t border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap min-w-0">
-        <div data-studio-quick-bar class="flex items-center gap-1.5 min-w-0">
-          {gkMerken.map((m) => (
-            <button type="button" data-quick-brand={m.code} aria-label={`Kies merk ${m.code}`} title={m.code} class="text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-300 bg-white text-slate-700 cursor-pointer transition-colors shrink-0">{m.code}</button>
-          ))}
-        </div>
-
-        <div data-studio-mk-toggle class="flex items-center gap-1 shrink-0">
-          <span class="text-[10px] font-bold text-slate-400 mr-0.5">Wand:</span>
-          <button type="button" data-mk-bg="hout" class="text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-300 bg-white text-slate-700 cursor-pointer transition-colors">Hout</button>
-          <button type="button" data-mk-bg="modern" class="text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-200 bg-transparent text-slate-500 cursor-pointer transition-colors">Modern</button>
-          <span data-studio-nen class="hidden sm:inline text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded ml-1.5">✓ NEN 1010 & Zegelrecht</span>
+        <div data-studio-gk-bar class="flex items-center justify-between gap-2 w-full min-w-0">
+          <span data-studio-gk-spec class="text-[10px] font-bold text-slate-700 truncate"></span>
+          <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded shrink-0">✓ KEMA-KEUR • NEN 1010 & Zegelrecht</span>
         </div>
 
         <div data-studio-lp-bar class="hidden flex items-center gap-1.5 min-w-0">
@@ -169,7 +155,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Groepenkast samenstellen</span>
             <span class="flex items-center gap-1.5 mt-1.5 flex-wrap">
-              <span class="text-[10px] text-gray-500 font-semibold">Hager • ABB • Eaton • 1 & 3-fase</span>
+              <span class="text-[10px] text-gray-500 font-semibold">1- & 3-Fase • Kookgroep • NEN 1010</span>
             </span>
           </button>
 
@@ -237,7 +223,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       </div>
 
       <div data-step="gk_3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoeveel gewone groepen voor licht & stopcontacten?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoeveel standaard groepen voor licht & stopcontacten?</h3>
         <p class="text-sm text-gray-500 mb-4">Aantal DIN-rail automaten groeit direct live mee op de tekening.</p>
         <div class="space-y-2.5 mb-4" data-group="gk_groepen">
           {gkGroepen.map((g) => (
@@ -253,8 +239,8 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       </div>
 
       <div data-step="gk_4" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Zware apparaten & toekomstplannen</h3>
-        <p class="text-sm text-gray-500 mb-4">Klik zware apparatuur aan om direct extra modules op de rail te tonen.</p>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Grootverbruikers & toekomstplannen</h3>
+        <p class="text-sm text-gray-500 mb-4">Klik grootverbruikers aan om direct extra modules op de rail te tonen.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="gk_zwaar">
           {gkZwaar.map((z) => (
             <button type="button" data-gk-zwaar={z.name} data-price={z.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{z.name}</span><span class="text-[10px] text-gray-500 block">{z.sub}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {z.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
@@ -264,23 +250,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       </div>
 
       <div data-step="gk_5" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Welk merk groepenkast heeft uw voorkeur?</h3>
-        <p class="text-sm text-gray-500 mb-4">Merkstijl, kleur en badge passen direct live mee op de kast.</p>
-        <div class="space-y-2.5 mb-4" data-group="gk_merk">
-          {gkMerken.map((m) => (
-            <button type="button" data-gk-merk={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="shield" class="w-5 h-5" /></span>
-              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{m.name}</span>{m.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{m.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{m.sub}</span></span>
-              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{m.price ? `+ € ${m.price.toLocaleString('nl-NL')}` : 'Inbegrepen'}</span>}
-              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
-            </button>
-          ))}
-        </div>
-        <button type="button" data-next="gk_6" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Merk bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
-      </div>
-
-      <div data-step="gk_6" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Extra beveiliging & montage-opties</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Technische beveiliging & montage-opties</h3>
         <p class="text-sm text-gray-500 mb-4">Klik opties aan om ze direct op de juiste plek in de kast te tonen.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="gk_extras">
           {gkExtras.map((e) => (
@@ -288,7 +258,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           ))}
         </div>
         <button type="button" data-final="groepenkast" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Samenstelling afronden <Icon name="arrowRight" class="w-4 h-4" /></button>
-        <button type="button" data-gk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors cursor-pointer">Verder met standaard basisuitvoering</button>
+        <button type="button" data-gk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors cursor-pointer">Verder met standaard NEN 1010 basisuitvoering</button>
       </div>
 
       <div data-step="lp_1" class="hidden">
@@ -411,7 +381,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
         <div id="lf-block-2" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="2">2</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Locatie van de aanvraag</span></div><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="adres" autocomplete="street-address" required /><label class="lf-label">Straat + huisnummer</label></div><div class="grid grid-cols-2 gap-2.5 mt-2.5"><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="postcode" autocomplete="postal-code" required /><label class="lf-label">Postcode</label></div><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="woonplaats" autocomplete="address-level2" required /><label class="lf-label">Woonplaats</label></div></div></div></div></div>
 
-        <div id="lf-block-3" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span></div><div class="lf-field"><textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea><label class="lf-label">Korte omschrijving van de situatie (optioneel)</label></div><label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span><span class="text-xs font-semibold text-gray-600">Foto van uw huidige open meterkast / situatie (aanrader voor directe offerte)</span></label><input type="file" id="lf-foto" accept="image/*" class="hidden" /><div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div><div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; visibility: hidden; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number">Laat dit veld open</label><input type="text" id="fax_number" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="send" class="w-4 h-4" />Aanvraag versturen</button><p id="lf-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p></div></div></div>
+        <div id="lf-block-3" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span></div><div class="lf-field"><textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea><label class="lf-label">Korte omschrijving van de situatie (optioneel)</label></div><label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span><span class="text-xs font-semibold text-gray-600">Foto van uw geopende meterkast / slimme meter (aanrader voor directe offerte)</span></label><input type="file" id="lf-foto" accept="image/*" class="hidden" /><div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div><div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; visibility: hidden; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number">Laat dit veld open</label><input type="text" id="fax_number" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="send" class="w-4 h-4" />Aanvraag versturen</button><p id="lf-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p></div></div></div>
       </div>
 
       <div data-step="snel_contact" class="hidden">
@@ -463,10 +433,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         groepenCount: 8,
         als: 2,
         zwaar: ['Inductiekookplaat / Elektrisch koken'] as string[],
-        merk: 'Hager (Vision A-merk)',
-        merkCode: 'Hager',
         extras: [] as string[],
-        wandBg: 'hout' as 'hout' | 'modern',
       };
       const lp = {
         optie: 'Slim Thuis-laadstation incl. montage (11 / 22 kW)',
@@ -487,7 +454,6 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       let block3Unlocked = false;
       let lastConfigStep = '';
 
-      const GK_BASE = 0;
       const GK_SITUATIE: Record<string, number> = {
         'Oude stoppenkast met ronde draaistoppen': 0,
         'Verouderde groepenkast met schakelaars': 0,
@@ -514,12 +480,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         'Thuisbatterij voorbereiding': { price: 145, tag: 'BAT' },
         'Extra vrije reservegroep(en)': { price: 65, tag: 'RES' },
       };
-      const GK_MERK: Record<string, { price: number; code: string; shell: string; frame: string; accent: string }> = {
-        'Hager (Vision A-merk)': { price: 95, code: 'Hager', shell: '#F4F6F8', frame: '#CBD5E1', accent: '#1E5AA8' },
-        'ABB (Hafonorm Busboard)': { price: 85, code: 'ABB', shell: '#E8ECEF', frame: '#B8C2CC', accent: '#DC2626' },
-        'Eaton (Holec System 55)': { price: 85, code: 'Eaton', shell: '#E5E9F0', frame: '#94A3B8', accent: '#005EB8' },
-        'EMAT / Prijsbewust KEMA-KEUR': { price: 0, code: 'EMAT', shell: '#F1F5F9', frame: '#CBD5E1', accent: '#0D9488' },
-      };
+      const GK_MERK_NEUTRAL = { shell: '#F4F6F8', frame: '#CBD5E1', accent: '#1E40AF' };
       const GK_EXTRAS: Record<string, number> = {
         'Overspanningsbeveiliging (SPD bliksem- & piekmodule)': 165,
         'Dubbel stopcontact op DIN-rail (voor modem / glasvezel)': 65,
@@ -563,8 +524,8 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       const liveReadout = q('[data-studio-live]') as HTMLElement;
       const priceLabel = q('[data-studio-price-label]') as HTMLElement;
       const priceReadout = q('[data-studio-price]') as HTMLElement;
-      const quickBar = q('[data-studio-quick-bar]') as HTMLElement;
-      const mkToggle = q('[data-studio-mk-toggle]') as HTMLElement;
+      const gkBar = q('[data-studio-gk-bar]') as HTMLElement;
+      const gkSpec = q('[data-studio-gk-spec]') as HTMLElement;
       const lpBar = q('[data-studio-lp-bar]') as HTMLElement;
       const lpToggle = q('[data-studio-lp-toggle]') as HTMLElement;
       const specTag = q('[data-studio-spec]') as HTMLElement;
@@ -575,10 +536,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       const footer = q('#lf-footer') as HTMLElement;
       const views = qa('[data-step]');
 
-      const progress: Record<string, number> = { '0': 8, gk_1: 15, gk_2: 25, gk_3: 35, gk_4: 45, gk_5: 55, gk_6: 65, lp_1: 20, lp_2: 35, lp_3: 50, lp_4: 65, contact: 80, snel_contact: 80, success: 100 };
+      const progress: Record<string, number> = { '0': 8, gk_1: 16, gk_2: 32, gk_3: 48, gk_4: 64, gk_5: 78, lp_1: 20, lp_2: 35, lp_3: 50, lp_4: 65, contact: 86, snel_contact: 80, success: 100 };
       const labels: Record<string, string> = {
         '0': 'Start',
-        gk_1: 'Stap 1 van 7', gk_2: 'Stap 2 van 7', gk_3: 'Stap 3 van 7', gk_4: 'Stap 4 van 7', gk_5: 'Stap 5 van 7', gk_6: 'Stap 6 van 7',
+        gk_1: 'Stap 1 van 6', gk_2: 'Stap 2 van 6', gk_3: 'Stap 3 van 6', gk_4: 'Stap 4 van 6', gk_5: 'Stap 5 van 6',
         lp_1: 'Stap 1 van 5', lp_2: 'Stap 2 van 5', lp_3: 'Stap 3 van 5', lp_4: 'Stap 4 van 5',
         contact: 'Laatste stap', snel_contact: 'Laatste stap', success: 'Voltooid',
       };
@@ -590,15 +551,13 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         const high = Math.round((total * 1.05) / 25) * 25;
         return `${fmtEuro(low)} – ${fmtEuro(high)} incl. btw`;
       }
-      function stageActive(): boolean { return ['gk_1', 'gk_2', 'gk_3', 'gk_4', 'gk_5', 'gk_6', 'lp_1', 'lp_2', 'lp_3', 'lp_4'].includes(state.step); }
+      function stageActive(): boolean { return ['gk_1', 'gk_2', 'gk_3', 'gk_4', 'gk_5', 'lp_1', 'lp_2', 'lp_3', 'lp_4'].includes(state.step); }
       function gkIsDouble(): boolean { return gk.groepenCount >= 16 || (gk.groepenCount >= 12 && gk.zwaar.length >= 2) || gk.zwaar.length >= 4; }
       function gkTotal(): number {
-        let total = GK_BASE;
-        total += GK_SITUATIE[gk.situatie] || 0;
+        let total = GK_SITUATIE[gk.situatie] || 0;
         total += GK_AANSLUITING[gk.aansluiting]?.base || 0;
         total += GK_GROEPEN[gk.groepen]?.add || 0;
         gk.zwaar.forEach((name) => { total += GK_ZWAAR[name]?.price || 0; });
-        total += GK_MERK[gk.merk]?.price || 0;
         gk.extras.forEach((name) => { total += GK_EXTRAS[name] || 0; });
         return total;
       }
@@ -617,8 +576,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       // ============ 2.5D Groepenkast SVG ============
       function buildGroepenkastSVG(): string {
-        const brand = GK_MERK[gk.merk] || GK_MERK['Hager (Vision A-merk)'];
-        const bgUrl = gk.wandBg === 'modern' ? '/configurator/meterkast-bg-modern.webp' : '/configurator/meterkast-bg-hout.webp';
+        const bgUrl = '/configurator/meterkast-bg-hout.webp';
+        const c = GK_MERK_NEUTRAL;
+
         const fase = gk.fase;
         const isDouble = gkIsDouble();
         const cx = 400;
@@ -630,15 +590,6 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           : [{ x: 282, w: 236 }];
         const yRail1 = 122;
         const yRail2 = 226;
-
-        const colors: Record<string, { shell: string; frame: string; accent: string; label: string }> = {
-          Hager: { shell: '#F4F6F8', frame: '#CBD5E1', accent: '#1E5AA8', label: 'hager' },
-          ABB: { shell: '#E8ECEF', frame: '#B8C2CC', accent: '#DC2626', label: 'ABB' },
-          Eaton: { shell: '#E5E9F0', frame: '#94A3B8', accent: '#005EB8', label: 'EATON' },
-          EMAT: { shell: '#F1F5F9', frame: '#CBD5E1', accent: '#0D9488', label: 'EMAT' },
-        };
-        const c = colors[brand.code] || colors.Hager;
-        const brandCode = brand.code;
 
         let modulesSVG = '';
         let badgeSVG = '';
@@ -844,17 +795,13 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           <rect x="${box.x + 11}" y="${yRail1 + 72}" width="${box.w - 22}" height="4" rx="1.5" fill="#94A3B8"/>
           <rect x="${box.x + 11}" y="${yRail2 + 72}" width="${box.w - 22}" height="4" rx="1.5" fill="#94A3B8"/>
           ${idx === 0 ? `<g transform="translate(${box.x + 12}, ${boxY + 12})">
-            <rect x="0" y="0" width="${brandCode.length * 6.2 + 14}" height="15" rx="7.5" fill="#ffffff" stroke="${c.frame}" stroke-width="1"/>
-            <text x="7" y="10.5" fill="${c.accent}" font-size="7.5" font-weight="800" font-family="Inter,system-ui,sans-serif">${esc(brandCode)}</text>
+            <rect x="0" y="0" width="68" height="15" rx="7.5" fill="#ffffff" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="7" y="10.5" fill="${c.accent}" font-size="7.5" font-weight="800" font-family="Inter,system-ui,sans-serif">KEMA-KEUR</text>
           </g>` : ''}
           ${isDouble && idx === 1 ? `<text x="${box.x + box.w - 8}" y="${boxY + 20}" text-anchor="end" fill="${c.accent}" font-size="7.5" font-weight="800" font-family="Inter,system-ui,sans-serif">48 Modules</text>` : ''}
         `).join('');
 
-        const abbStripe = brandCode === 'ABB' ? `<rect x="${boxes[0].x + 8}" y="${yRail2 + 66}" width="${boxes[boxes.length - 1].x + boxes[boxes.length - 1].w - 8 - (boxes[0].x + 8)}" height="3.5" fill="#DC2626"/>` : '';
-        const eatonBar = brandCode === 'Eaton' ? `<rect x="${boxes[0].x + 8}" y="${yRail2 + 66}" width="${boxes[boxes.length - 1].x + boxes[boxes.length - 1].w - 8 - (boxes[0].x + 8)}" height="3.5" fill="#005EB8"/>` : '';
-        const ematBar = brandCode === 'EMAT' ? `<rect x="${boxes[0].x + 8}" y="${yRail2 + 66}" width="${boxes[boxes.length - 1].x + boxes[boxes.length - 1].w - 8 - (boxes[0].x + 8)}" height="3.5" fill="#0D9488"/>` : '';
-
-        const liveSpec = `${brandCode} • ${fase} • ${gk.groepenCount} gr.${gk.zwaar.length ? ` + ${gk.zwaar.length} extra` : ''}`;
+        const liveSpec = `${fase === '3F' ? '3-Fase' : fase === '1F3F' ? '1F → 3F' : '1-Fase'} • ${gk.groepenCount} gr. • ${gk.als}× 30mA ALS${gk.zwaar.length ? ` + ${gk.zwaar.length} zwaar` : ''}`;
         const liveBadgeSVG = `
           <g transform="translate(14, 12)">
             <rect width="${liveSpec.length * 5.8 + 40}" height="24" rx="12" fill="#0f172a" fill-opacity="0.86" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
@@ -890,14 +837,11 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
             ${cabinetSVG}
             ${busbarSVG}
             ${modulesSVG}
-            ${abbStripe}
-            ${eatonBar}
-            ${ematBar}
             ${hoofdschakelaarSVG}
             ${nbSVG}
             ${liveBadgeSVG}
             ${nenBadgeSVG}
-            <text x="16" y="436" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(brandCode)} • ${esc(gk.groepen.split(' — ')[0])} • ${fase === '3F' ? '3-Fase Krachtstroom' : fase === '1F3F' ? '1-Fase → 3-Fase gereed' : '1-Fase'}</text>
+            <text x="16" y="436" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">NEN 1010 • ${esc(gk.groepen.split(' — ')[0])} • ${fase === '3F' ? '3-Fase Krachtstroom' : fase === '1F3F' ? '1-Fase → 3-Fase gereed' : '1-Fase (230V)'}</text>
             <text x="784" y="436" text-anchor="end" fill="#93c5fd" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(bottomNote)}</text>
           </svg>
         `;
@@ -1100,7 +1044,6 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         markActive('[data-gk-aansluiting]', 'gkAansluiting', gk.aansluiting);
         markActive('[data-gk-groepen]', 'gkGroepen', gk.groepen);
         markChips('[data-gk-zwaar]', 'gkZwaar', gk.zwaar);
-        markActive('[data-gk-merk]', 'gkMerk', gk.merk);
         markChips('[data-gk-extra]', 'gkExtra', gk.extras);
         markActive('[data-lp-optie]', 'lpOptie', lp.optie);
         markActive('[data-lp-montage]', 'lpMontage', lp.montage);
@@ -1110,22 +1053,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         markActive('[data-lp-meterkast]', 'lpMeterkast', lp.meterkast);
         markChips('[data-lp-extra]', 'lpExtra', lp.extra);
         markActive('[data-termijn]', 'termijn', state.uitvoertermijn);
-        qa('[data-quick-brand]').forEach((element) => {
-          const button = element as HTMLElement;
-          const active = button.dataset.quickBrand === gk.merkCode;
-          button.style.borderColor = active ? 'var(--brand)' : '#e2e8f0';
-          button.style.backgroundColor = active ? 'var(--brand-tint)' : '#ffffff';
-        });
         qa('[data-quick-lp-color]').forEach((element) => {
           const button = element as HTMLElement;
           button.style.boxShadow = button.dataset.quickLpColor === lp.kleur ? '0 0 0 2px #fff, 0 0 0 3.5px var(--brand)' : '';
-        });
-        qa('[data-mk-bg]').forEach((element) => {
-          const btn = element as HTMLElement;
-          const active = btn.dataset.mkBg === gk.wandBg;
-          btn.style.borderColor = active ? 'var(--brand)' : '#e2e8f0';
-          btn.style.backgroundColor = active ? '#ffffff' : 'transparent';
-          btn.style.color = active ? '#0f172a' : '#64748b';
         });
         qa('[data-lp-bg]').forEach((element) => {
           const btn = element as HTMLElement;
@@ -1142,17 +1072,17 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         if (!active) return;
         const isGk = state.flow === 'groepenkast';
         studioTitle.textContent = isGk ? 'Uw Groepenkast' : 'Uw Laadstation';
-        quickBar.classList.toggle('hidden', !isGk);
-        mkToggle.classList.toggle('hidden', !isGk);
+        gkBar.classList.toggle('hidden', !isGk);
         lpBar.classList.toggle('hidden', isGk);
         lpToggle.classList.toggle('hidden', isGk);
         specTag.classList.add('hidden');
 
         if (isGk) {
-          const brand = GK_MERK[gk.merk];
-          const parts = [brand?.code || 'Hager', gk.fase, `${gk.groepenCount} gr.`];
-          if (gk.zwaar.length) parts.push(`+ ${gk.zwaar.length} extra`);
-          liveReadout.textContent = parts.join(' • ');
+          const liveSpec = `${gk.fase === '3F' ? '3-Fase' : gk.fase === '1F3F' ? '1F → 3F' : '1-Fase'} • ${gk.groepenCount} gr. • ${gk.als}× 30mA ALS${gk.zwaar.length ? ` + ${gk.zwaar.length} zwaar` : ''}`;
+          const specParts = [`${gk.fase === '3F' ? '3-Fase (400V)' : gk.fase === '1F3F' ? '1F → 3F' : '1-Fase (230V)'}`, `${gk.groepenCount} groepen`, `${gk.als}× 30mA ALS`];
+          if (gk.zwaar.length) specParts.push(`+${gk.zwaar.length} grootverbruiker${gk.zwaar.length > 1 ? 's' : ''}`);
+          liveReadout.textContent = liveSpec;
+          gkSpec.textContent = specParts.join(' • ');
           canvas.innerHTML = buildGroepenkastSVG();
         } else {
           const kW = lp.optie.includes('Zakelijk') ? '11/22 kW' : lp.optie.includes('eigen') ? 'Montage' : '11/22 kW';
@@ -1170,7 +1100,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       function configText(): string {
         if (state.flow === 'groepenkast') {
-          return `${gk.situatie} • ${gk.aansluiting} • ${gk.groepen} • ${gk.zwaar.join(', ')} • ${gk.merk}${gk.extras.length ? ` • ${gk.extras.join(', ')}` : ''}`;
+          return `${gk.situatie} • ${gk.aansluiting} • ${gk.groepen}${gk.zwaar.length ? ` • ${gk.zwaar.join(', ')}` : ''}${gk.extras.length ? ` • ${gk.extras.join(', ')}` : ''}`;
         }
         if (state.flow === 'laadpaal') {
           return `${lp.optie} • ${lp.montage} • ${lp.kabeltype} • ${lp.kleur} • ${lp.afstand} • ${lp.meterkast}${lp.extra.length ? ` • ${lp.extra.join(', ')}` : ''}`;
@@ -1178,7 +1108,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         return '';
       }
       function configChips(): string[] {
-        if (state.flow === 'groepenkast') return [gk.situatie, gk.aansluiting, gk.groepen, ...gk.zwaar, gk.merk, ...gk.extras].filter(Boolean);
+        if (state.flow === 'groepenkast') return [gk.situatie, gk.aansluiting, gk.groepen, ...gk.zwaar, ...gk.extras].filter(Boolean);
         if (state.flow === 'laadpaal') return [lp.optie, lp.montage, lp.kabeltype, lp.kleur, lp.afstand, lp.meterkast, ...lp.extra].filter(Boolean);
         return [];
       }
@@ -1224,7 +1154,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       back.addEventListener('click', () => {
         const path = state.flow === 'snel' ? ['0', 'snel_contact']
-          : state.flow === 'groepenkast' ? ['0', 'gk_1', 'gk_2', 'gk_3', 'gk_4', 'gk_5', 'gk_6', 'contact']
+          : state.flow === 'groepenkast' ? ['0', 'gk_1', 'gk_2', 'gk_3', 'gk_4', 'gk_5', 'contact']
           : state.flow === 'laadpaal' ? ['0', 'lp_1', 'lp_2', 'lp_3', 'lp_4', 'contact']
           : ['0'];
         const index = path.indexOf(state.step); if (index > 0) show(path[index - 1]);
@@ -1253,17 +1183,6 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         gk.zwaar = gk.zwaar.includes(value) ? gk.zwaar.filter((item) => item !== value) : [...gk.zwaar, value];
         syncConfigUI(); updateStudio();
       }));
-      qa('[data-gk-merk]').forEach((button) => button.addEventListener('click', () => {
-        gk.merk = (button as HTMLElement).dataset.gkMerk || '';
-        gk.merkCode = GK_MERK[gk.merk]?.code || 'Hager';
-        syncConfigUI(); updateStudio();
-      }));
-      qa('[data-quick-brand]').forEach((button) => button.addEventListener('click', () => {
-        const code = (button as HTMLElement).dataset.quickBrand || '';
-        const entry = Object.entries(GK_MERK).find(([, v]) => v.code === code);
-        if (entry) { gk.merk = entry[0]; gk.merkCode = entry[1].code; }
-        syncConfigUI(); updateStudio();
-      }));
       qa('[data-gk-extra]').forEach((button) => button.addEventListener('click', () => {
         const value = (button as HTMLElement).dataset.gkExtra || '';
         gk.extras = gk.extras.includes(value) ? gk.extras.filter((item) => item !== value) : [...gk.extras, value];
@@ -1272,10 +1191,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       q('[data-gk-standaard]')?.addEventListener('click', () => {
         gk.extras = [];
         state.service = 'Groepenkast samenstellen'; state.serviceSlug = 'groepenkast-samenstellen';
-        state.vraag1_tekst = 'Huidige situatie'; state.vraag1_antwoord = `${gk.situatie} • ${gk.aansluiting}`;
-        state.vraag2_tekst = 'Groepen & Apparatuur'; state.vraag2_antwoord = `${gk.groepen} • ${gk.zwaar.join(', ') || 'Geen zware apparatuur'}`;
-        state.vraag3_tekst = 'Merk & Extra Opties'; state.vraag3_antwoord = `${gk.merk}${gk.extras.length ? ` • ${gk.extras.join(', ')}` : ''}`;
-        lastConfigStep = 'gk_6';
+        state.vraag1_tekst = 'Situatie & Aansluiting'; state.vraag1_antwoord = `${gk.situatie} • ${gk.aansluiting}`;
+        state.vraag2_tekst = 'Groepen & Grootverbruikers'; state.vraag2_antwoord = `${gk.groepen} • ${gk.zwaar.length ? gk.zwaar.join(', ') : 'Standaard huishouden'}`;
+        state.vraag3_tekst = 'Beveiliging & Montage-opties'; state.vraag3_antwoord = `${gk.extras.length ? gk.extras.join(', ') : 'Standaard NEN 1010 basisuitvoering'}`;
+        lastConfigStep = 'gk_5';
         syncConfigUI(); show('contact');
       });
 
@@ -1296,16 +1215,15 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         syncConfigUI(); updateStudio();
       }));
       qa('[data-lp-bg]').forEach((button) => button.addEventListener('click', () => { lp.gevelBg = ((button as HTMLElement).dataset.lpBg === 'donker' ? 'donker' : 'rood'); syncConfigUI(); updateStudio(); }));
-      qa('[data-mk-bg]').forEach((button) => button.addEventListener('click', () => { gk.wandBg = ((button as HTMLElement).dataset.mkBg === 'modern' ? 'modern' : 'hout'); syncConfigUI(); updateStudio(); }));
       qa('[data-termijn]').forEach((button) => button.addEventListener('click', () => { state.uitvoertermijn = (button as HTMLElement).dataset.termijn || ''; markActive('[data-termijn]', 'termijn', state.uitvoertermijn); }));
 
       qa('[data-final]').forEach((button) => button.addEventListener('click', () => {
         if ((button as HTMLElement).dataset.final === 'groepenkast') {
           state.service = 'Groepenkast samenstellen'; state.serviceSlug = 'groepenkast-samenstellen';
-          state.vraag1_tekst = 'Huidige situatie'; state.vraag1_antwoord = `${gk.situatie} • ${gk.aansluiting}`;
-          state.vraag2_tekst = 'Groepen & Apparatuur'; state.vraag2_antwoord = `${gk.groepen} • ${gk.zwaar.join(', ') || 'Geen zware apparatuur'}`;
-          state.vraag3_tekst = 'Merk & Extra Opties'; state.vraag3_antwoord = `${gk.merk}${gk.extras.length ? ` • ${gk.extras.join(', ')}` : ' • Standaard basisuitvoering'}`;
-          lastConfigStep = 'gk_6';
+          state.vraag1_tekst = 'Situatie & Aansluiting'; state.vraag1_antwoord = `${gk.situatie} • ${gk.aansluiting}`;
+          state.vraag2_tekst = 'Groepen & Grootverbruikers'; state.vraag2_antwoord = `${gk.groepen} • ${gk.zwaar.length ? gk.zwaar.join(', ') : 'Standaard huishouden'}`;
+          state.vraag3_tekst = 'Beveiliging & Montage-opties'; state.vraag3_antwoord = `${gk.extras.length ? gk.extras.join(', ') : 'Standaard NEN 1010 basisuitvoering'}`;
+          lastConfigStep = 'gk_5';
         } else {
           state.service = 'Laadpaal & Meterkast samenstellen'; state.serviceSlug = 'laadpaal-meterkast-samenstellen';
           state.vraag1_tekst = 'Laadoplossing & Montage'; state.vraag1_antwoord = `${lp.optie} • ${lp.montage}`;
@@ -1325,9 +1243,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       function checkBlocks(): void {
         if (state.flow === 'snel') return;
         const first = state.voornaam.length >= 2 && state.achternaam.length >= 2 && validPhone(state.telefoonnummer) && emailRe.test(state.emailadres);
-        if (first || block2Unlocked) { block2Unlocked = true; block2.classList.add('is-open'); progressBar.style.width = '90%'; pct.textContent = '90%'; }
+        if (first || block2Unlocked) { block2Unlocked = true; block2.classList.add('is-open'); progressBar.style.width = '92%'; pct.textContent = '92%'; }
         const second = state.adres.length >= 3 && postcodeRe.test(state.postcode) && state.woonplaats.length >= 2;
-        if ((first && second) || block3Unlocked) { block3Unlocked = true; block3.classList.add('is-open'); progressBar.style.width = '96%'; pct.textContent = '96%'; }
+        if ((first && second) || block3Unlocked) { block3Unlocked = true; block3.classList.add('is-open'); progressBar.style.width = '97%'; pct.textContent = '97%'; }
       }
       function bindInputs(names: string[]): void {
         names.forEach((name) => {
@@ -1367,7 +1285,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       function specSummaryLines(): string[] {
         const lines: string[] = [];
         if (state.flow === 'groepenkast') {
-          lines.push('— SAMENGESTELDE GROEPENKAST —', `Situatie: ${gk.situatie}`, `Aansluiting: ${gk.aansluiting}`, `Aantal groepen: ${gk.groepen}`, `Zware apparatuur: ${gk.zwaar.length ? gk.zwaar.join(', ') : 'Geen'}`, `Merk: ${gk.merk}`, `Extra opties: ${gk.extras.length ? gk.extras.join(', ') : 'Geen'}`);
+          lines.push('— SAMENGESTELDE GROEPENKAST —', `Situatie: ${gk.situatie}`, `Aansluiting: ${gk.aansluiting}`, `Aantal groepen: ${gk.groepen}`, `Grootverbruikers: ${gk.zwaar.length ? gk.zwaar.join(', ') : 'Standaard huishouden'}`, `Beveiliging & montage-opties: ${gk.extras.length ? gk.extras.join(', ') : 'Standaard NEN 1010 opbouw'}`);
         } else if (state.flow === 'laadpaal') {
           lines.push('— SAMENGESTELDE LAADPAAL —', `Laadoplossing: ${lp.optie}`, `Montage: ${lp.montage}`, `Kabel: ${lp.kabeltype}`, `Kleur: ${lp.kleur}`, `Kabelroute: ${lp.afstand}`, `Meterkast: ${lp.meterkast}`, `Smart extra's: ${lp.extra.length ? lp.extra.join(', ') : 'Geen'}`);
         }
@@ -1460,7 +1378,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       q('#lf-reset-form')?.addEventListener('click', () => {
         Object.assign(state, { step: '0', flow: 'standaard', service: '', serviceSlug: '', voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '', adres: '', postcode: '', woonplaats: '', omschrijving: '', sc_voornaam: '', sc_telefoon: '', sc_email: '', sc_omschrijving: '', vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '', uitvoertermijn: '' });
-        gk.situatie = ''; gk.aansluiting = '3-Fase Groepenkast (3×230/400V Krachtstroom)'; gk.fase = '3F'; gk.groepen = '7 – 8 groepen — Gemiddelde gezinswoning'; gk.groepenCount = 8; gk.als = 2; gk.zwaar = ['Inductiekookplaat / Elektrisch koken']; gk.merk = 'Hager (Vision A-merk)'; gk.merkCode = 'Hager'; gk.extras = []; gk.wandBg = 'hout';
+        gk.situatie = ''; gk.aansluiting = '3-Fase Groepenkast (3×230/400V Krachtstroom)'; gk.fase = '3F'; gk.groepen = '7 – 8 groepen — Gemiddelde gezinswoning'; gk.groepenCount = 8; gk.als = 2; gk.zwaar = ['Inductiekookplaat / Elektrisch koken']; gk.extras = [];
         lp.optie = 'Slim Thuis-laadstation incl. montage (11 / 22 kW)'; lp.montage = 'Wandmontage aan de gevel'; lp.kabeltype = 'Met vaste laadkabel (5–7m)'; lp.kleur = 'Mat Zwart'; lp.afstand = 'Gemiddeld: 5 tot 15 meter (langs gevel of onder oprit)'; lp.meters = '5 – 15 m'; lp.meterkast = 'Eigen 3-fase laadgroep in huidige meterkast'; lp.extra = ['Dynamic Load Balancing op slimme P1-meter']; lp.gevelBg = 'rood';
         compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null; lastConfigStep = ''; block2Unlocked = false; block3Unlocked = false;
         qa('input').forEach((input) => { const field = input as HTMLInputElement; if (field.type === 'checkbox') field.checked = false; else field.value = ''; }); qa('textarea').forEach((textarea) => { (textarea as HTMLTextAreaElement).value = ''; });
