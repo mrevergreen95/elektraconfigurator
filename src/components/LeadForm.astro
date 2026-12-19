@@ -129,7 +129,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
     <div id="lf-views" class="min-w-0 w-full">
       <div data-step="0">
         <h3 class="font-extrabold text-lg text-text-dark">Stel uw elektra-project samen</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies uw onderdeel en bekijk direct uw opstelling op maat.</p>
+        <p class="text-sm text-gray-500 mb-3">Kies uw onderdeel en bekijk direct uw opstelling op maat.</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <button type="button" data-start-flow="groepenkast" class="flex flex-col justify-between p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
@@ -181,7 +181,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           </button>}
         </div>
 
-        <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+        <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
           <span class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
           <span class="flex-1 min-w-0">
             <span class="font-bold text-sm text-text-dark block">24/7 Stroomstoring, spoed of direct foto meterkast sturen</span>
@@ -193,11 +193,11 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="gk_1" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Wat is de huidige situatie in uw meterkast?</h3>
-        <p class="text-sm text-gray-500 mb-4">Wij passen het advies hierop aan.</p>
-        <div class="space-y-2.5" data-auto-advance data-group="gk_situatie">
+        <p class="text-sm text-gray-500 mb-3">Wij passen het advies hierop aan.</p>
+        <div class="space-y-1.5" data-auto-advance data-group="gk_situatie">
           {gkSituaties.map((s) => (
-            <button type="button" data-gk-situatie={s.name} data-price={s.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="panel" class="w-5 h-5" /></span>
+            <button type="button" data-gk-situatie={s.name} data-price={s.price} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="panel" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{s.name}</span>{s.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{s.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{s.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{s.price ? `+ € ${s.price.toLocaleString('nl-NL')}` : s.badge || 'Basis'}</span>}
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
@@ -208,66 +208,66 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="gk_2" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke aansluiting wenst u voor de nieuwe kast?</h3>
-        <p class="text-sm text-gray-500 mb-4">De hoofdschakelaar en fase-indeling passen direct live mee.</p>
-        <div class="space-y-2.5 mb-4" data-group="gk_aansluiting">
+        <p class="text-sm text-gray-500 mb-3">De hoofdschakelaar en fase-indeling passen direct live mee.</p>
+        <div class="space-y-1.5 mb-4" data-group="gk_aansluiting">
           {gkAansluitingen.map((c) => (
-            <button type="button" data-gk-aansluiting={c.name} data-baseprice={c.basePrice} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
+            <button type="button" data-gk-aansluiting={c.name} data-baseprice={c.basePrice} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{c.name}</span>{c.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{c.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{c.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">vanaf € {c.basePrice.toLocaleString('nl-NL')}</span>}
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
             </button>
           ))}
         </div>
-        <button type="button" data-next="gk_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Aansluiting bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="gk_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Aansluiting bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="gk_3" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoeveel standaard groepen voor licht & stopcontacten?</h3>
-        <p class="text-sm text-gray-500 mb-4">Aantal DIN-rail automaten groeit direct live mee op de tekening.</p>
-        <div class="space-y-2.5 mb-4" data-group="gk_groepen">
+        <p class="text-sm text-gray-500 mb-3">Aantal DIN-rail automaten groeit direct live mee op de tekening.</p>
+        <div class="space-y-1.5 mb-4" data-group="gk_groepen">
           {gkGroepen.map((g) => (
-            <button type="button" data-gk-groepen={g.name} data-add={g.add} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="layers" class="w-5 h-5" /></span>
+            <button type="button" data-gk-groepen={g.name} data-add={g.add} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="layers" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{g.name}</span>{g.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{g.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{g.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{g.add ? `+ € ${g.add.toLocaleString('nl-NL')}` : 'Basis'}</span>}
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
             </button>
           ))}
         </div>
-        <button type="button" data-next="gk_4" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Aantal groepen bevestigen <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="gk_4" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Aantal groepen bevestigen <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="gk_4" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Grootverbruikers & toekomstplannen</h3>
-        <p class="text-sm text-gray-500 mb-4">Klik grootverbruikers aan om direct extra modules op de rail te tonen.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="gk_zwaar">
+        <p class="text-sm text-gray-500 mb-3">Klik grootverbruikers aan om direct extra modules op de rail te tonen.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-3" data-group="gk_zwaar">
           {gkZwaar.map((z) => (
-            <button type="button" data-gk-zwaar={z.name} data-price={z.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{z.name}</span><span class="text-[10px] text-gray-500 block">{z.sub}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {z.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+            <button type="button" data-gk-zwaar={z.name} data-price={z.price} class="flex items-center justify-between gap-2 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{z.name}</span><span class="text-[10px] text-gray-500 block">{z.sub}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {z.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
           ))}
         </div>
-        <button type="button" data-next="gk_5" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Apparatuur bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="gk_5" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Apparatuur bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="gk_5" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Technische beveiliging & montage-opties</h3>
-        <p class="text-sm text-gray-500 mb-4">Klik opties aan om ze direct op de juiste plek in de kast te tonen.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="gk_extras">
+        <p class="text-sm text-gray-500 mb-3">Klik opties aan om ze direct op de juiste plek in de kast te tonen.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-3" data-group="gk_extras">
           {gkExtras.map((e) => (
-            <button type="button" data-gk-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+            <button type="button" data-gk-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
           ))}
         </div>
-        <button type="button" data-final="groepenkast" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Samenstelling afronden <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-final="groepenkast" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Samenstelling afronden <Icon name="arrowRight" class="w-4 h-4" /></button>
         <button type="button" data-gk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors cursor-pointer">Verder met standaard NEN 1010 basisuitvoering</button>
       </div>
 
       <div data-step="lp_1" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke laadoplossing past bij uw situatie?</h3>
-        <p class="text-sm text-gray-500 mb-4">De laadpaal en het LED-statuslampje verschijnen direct in de gevel.</p>
-        <div class="space-y-2.5" data-auto-advance data-group="lp_optie">
+        <p class="text-sm text-gray-500 mb-3">De laadpaal en het LED-statuslampje verschijnen direct in de gevel.</p>
+        <div class="space-y-1.5" data-auto-advance data-group="lp_optie">
           {lpOpties.map((o) => (
-            <button type="button" data-lp-optie={o.name} data-baseprice={o.basePrice} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="evCharger" class="w-5 h-5" /></span>
+            <button type="button" data-lp-optie={o.name} data-baseprice={o.basePrice} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="evCharger" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{o.name}</span>{o.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{o.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{o.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">vanaf € {o.basePrice.toLocaleString('nl-NL')}</span>}
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
@@ -278,70 +278,70 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="lp_2" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Montageplek, kabelaansluiting & kleur</h3>
-        <p class="text-sm text-gray-500 mb-4">Muurbeugel of zuil: de montage en het bouwwerk volgen direct live mee.</p>
+        <p class="text-sm text-gray-500 mb-3">Muurbeugel of zuil: de montage en het bouwwerk volgen direct live mee.</p>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Montage</p>
-        <div class="space-y-2.5 mb-3" data-group="lp_montage">
+        <div class="space-y-1.5 mb-3" data-group="lp_montage">
           {lpMontage.map((m) => (
-            <button type="button" data-lp-montage={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="evCharger" class="w-5 h-5" /></span>
+            <button type="button" data-lp-montage={m.name} data-price={m.price} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="evCharger" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{m.name}</span>{m.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{m.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{m.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{m.price ? `+ € ${m.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
             </button>
           ))}
         </div>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kabelaansluiting</p>
-        <div class="grid grid-cols-2 gap-2 mb-3" data-group="lp_kabeltype">
+        <div class="grid grid-cols-2 gap-1.5 mb-2" data-group="lp_kabeltype">
           {lpKabeltypes.map((k) => (
             <button type="button" data-lp-kabeltype={k} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-[11px] font-bold text-text-dark transition-all hover:border-brand-primary group cursor-pointer">{k}</button>
           ))}
         </div>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kleur laadstation</p>
-        <div class="grid grid-cols-3 gap-2 mb-4" data-group="lp_kleur">
+        <div class="grid grid-cols-3 gap-1.5 mb-3" data-group="lp_kleur">
           {lpKleuren.map((c) => (
             <button type="button" data-lp-kleur={c.name} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group cursor-pointer">
               <span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full border border-gray-300 shrink-0" style={`background:${c.hex}`}></span><span class="block text-[10px] font-extrabold text-text-dark leading-tight">{c.name}</span></span>
             </button>
           ))}
         </div>
-        <button type="button" data-next="lp_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Uitvoering bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="lp_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Uitvoering bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="lp_3" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Afstand & kabelroute vanaf uw meterkast</h3>
-        <p class="text-sm text-gray-500 mb-4">De route van meterkast naar laadpaal wordt direct live getekend.</p>
-        <div class="space-y-2.5 mb-4" data-group="lp_afstand">
+        <p class="text-sm text-gray-500 mb-3">De route van meterkast naar laadpaal wordt direct live getekend.</p>
+        <div class="space-y-1.5 mb-4" data-group="lp_afstand">
           {lpAfstanden.map((a) => (
-            <button type="button" data-lp-afstand={a.name} data-price={a.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="layers" class="w-5 h-5" /></span>
+            <button type="button" data-lp-afstand={a.name} data-price={a.price} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="layers" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{a.name}</span>{a.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{a.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{a.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{a.price ? `+ € ${a.price.toLocaleString('nl-NL')}` : 'Inbegrepen'}</span>}
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
             </button>
           ))}
         </div>
-        <button type="button" data-next="lp_4" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Kabelroute bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="lp_4" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Kabelroute bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="lp_4" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Meterkast-aansluiting & Dynamic Load Balancing</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies hoe wij de laadpaal aansluiten op uw meterkast.</p>
+        <p class="text-sm text-gray-500 mb-3">Kies hoe wij de laadpaal aansluiten op uw meterkast.</p>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Meterkast-aansluiting</p>
-        <div class="space-y-2.5 mb-3" data-group="lp_meterkast">
+        <div class="space-y-1.5 mb-3" data-group="lp_meterkast">
           {lpMeterkasten.map((m) => (
-            <button type="button" data-lp-meterkast={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="panel" class="w-5 h-5" /></span>
+            <button type="button" data-lp-meterkast={m.name} data-price={m.price} class="w-full flex items-center gap-2.5 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="panel" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{m.name}</span>{m.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{m.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{m.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{m.price ? `+ € ${m.price.toLocaleString('nl-NL')}` : m.badge}</span>}
             </button>
           ))}
         </div>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Slimme extra's</p>
-        <div class="grid grid-cols-1 gap-2 mb-4" data-group="lp_extra">
+        <div class="grid grid-cols-1 gap-1.5 mb-3" data-group="lp_extra">
           {lpExtrasOpties.map((e) => (
-            <button type="button" data-lp-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span><span class="text-[10px] text-gray-500 block">{e.sub}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+            <button type="button" data-lp-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span><span class="text-[10px] text-gray-500 block">{e.sub}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
           ))}
         </div>
-        <button type="button" data-final="laadpaal" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Samenstelling afronden <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-final="laadpaal" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Samenstelling afronden <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="contact" class="hidden">
@@ -372,7 +372,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           ))}
         </div>
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte heen sturen?</h3>
-        <p class="text-sm text-gray-500 mb-4">Wij nemen zo snel mogelijk contact met u op.</p>
+        <p class="text-sm text-gray-500 mb-3">Wij nemen zo snel mogelijk contact met u op.</p>
 
         <div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="1">1</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Uw contactgegevens</span></div>
         <div class="grid grid-cols-2 gap-2.5"><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="voornaam" autocomplete="given-name" required /><label class="lf-label">Voornaam</label></div><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="achternaam" autocomplete="family-name" required /><label class="lf-label">Achternaam</label></div></div>
@@ -381,13 +381,13 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
         <div id="lf-block-2" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="2">2</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Locatie van de aanvraag</span></div><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="adres" autocomplete="street-address" required /><label class="lf-label">Straat + huisnummer</label></div><div class="grid grid-cols-2 gap-2.5 mt-2.5"><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="postcode" autocomplete="postal-code" required /><label class="lf-label">Postcode</label></div><div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="woonplaats" autocomplete="address-level2" required /><label class="lf-label">Woonplaats</label></div></div></div></div></div>
 
-        <div id="lf-block-3" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span></div><div class="lf-field"><textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea><label class="lf-label">Korte omschrijving van de situatie (optioneel)</label></div><label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span><span class="text-xs font-semibold text-gray-600">Foto van uw geopende meterkast / slimme meter (aanrader voor directe offerte)</span></label><input type="file" id="lf-foto" accept="image/*" class="hidden" /><div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div><div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; visibility: hidden; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number">Laat dit veld open</label><input type="text" id="fax_number" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="send" class="w-4 h-4" />Aanvraag versturen</button><p id="lf-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p></div></div></div>
+        <div id="lf-block-3" class="lf-collapse"><div class="lf-collapse-inner"><div class="pt-3.5 mt-3.5 border-t border-gray-100"><div class="flex items-center gap-2 mb-2.5"><span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span><span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span></div><div class="lf-field"><textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea><label class="lf-label">Korte omschrijving van de situatie (optioneel)</label></div><label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all"><span class="w-8 h-8 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span><span class="text-xs font-semibold text-gray-600">Foto van uw geopende meterkast / slimme meter (aanrader voor directe offerte)</span></label><input type="file" id="lf-foto" accept="image/*" class="hidden" /><div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div><div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; visibility: hidden; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number">Laat dit veld open</label><input type="text" id="fax_number" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="send" class="w-4 h-4" />Aanvraag versturen</button><p id="lf-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p></div></div></div>
       </div>
 
       <div data-step="snel_contact" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wij bellen u terug</h3><p class="text-sm text-gray-500 mb-4">Laat uw gegevens achter en wij bellen u zo snel mogelijk.</p>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wij bellen u terug</h3><p class="text-sm text-gray-500 mb-3">Laat uw gegevens achter en wij bellen u zo snel mogelijk.</p>
         <div class="lf-field"><input placeholder=" " class="lf-input" type="text" name="sc_voornaam" autocomplete="given-name" required /><label class="lf-label">Voornaam</label></div><div class="mt-2.5 lf-field"><input placeholder=" " class="lf-input" type="tel" name="sc_telefoon" autocomplete="tel" required /><label class="lf-label">Telefoonnummer</label></div><div class="mt-2.5 lf-field"><input placeholder=" " class="lf-input" type="email" name="sc_email" autocomplete="email" /><label class="lf-label">E-mailadres (optioneel)</label></div><div class="mt-2.5 lf-field"><textarea placeholder=" " class="lf-input" name="sc_omschrijving" rows="2"></textarea><label class="lf-label">Waar mag het over gaan? (optioneel)</label></div>
-        <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number_sc">Laat dit veld leeg</label><input type="text" id="fax_number_sc" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy-sc" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="phone" class="w-4 h-4" />Bel mij terug</button><p id="lf-error-sc" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p>
+        <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1"><label for="fax_number_sc">Laat dit veld leeg</label><input type="text" id="fax_number_sc" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" /></div><label class="flex items-start gap-2.5 mt-3.5 cursor-pointer"><input type="checkbox" id="lf-privacy-sc" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" /><span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <span class="text-brand-primary font-semibold">privacyverklaring</span></span></label><button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"><Icon name="phone" class="w-4 h-4" />Bel mij terug</button><p id="lf-error-sc" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p>
       </div>
 
       <div data-step="success" class="hidden text-center py-4"><div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4"><Icon name="check" class="w-8 h-8" /></div><h3 class="font-extrabold text-xl text-text-dark">Bedankt voor uw aanvraag!</h3><p class="text-sm text-gray-500 mt-2 mb-6">Wij hebben uw gegevens goed ontvangen en nemen zo snel mogelijk contact met u op.</p><p id="lf-fallback-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">Uw foto was te groot om mee te sturen. U kunt deze alsnog delen via WhatsApp of per e-mail.</p><button type="button" id="lf-whatsapp-confirm" data-wa-direct="true" class="w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl py-3.5 px-4 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mb-3"><Icon name="whatsapp" class="w-5 h-5" />Bevestig via WhatsApp</button><div class="grid grid-cols-2 gap-3"><button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3 px-4 flex items-center justify-center gap-2 transition-all"><Icon name="phone" class="w-4 h-4" />Bel direct</button><button type="button" id="lf-reset-form" class="bg-gray-100 hover:bg-gray-200 text-text-dark font-bold text-sm rounded-xl py-3 px-4 flex items-center justify-center gap-2 transition-all"><Icon name="refresh" class="w-4 h-4" />Nieuwe aanvraag</button></div></div>
