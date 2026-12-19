@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 const config = [
+  { file: 'hero-elektra.webp', maxWidth: 1400, quality: 74 },
   { file: 'hero-bg.webp', maxWidth: 1400, quality: 72 },
   { file: 'og-image.webp', maxWidth: 1400, quality: 72 },
 ];
@@ -13,16 +14,15 @@ const specConfig = { maxWidth: 760, quality: 70 };
 const publicDir = path.join(root, '..', 'public');
 
 const REQUIRED_WEBPS = [
-  'hero-bg.webp', 'og-image.webp',
-  'configurator/dk-bg-rood.webp', 'configurator/dk-bg-antraciet.webp',
-  'configurator/dak-bg-plat.webp', 'configurator/dak-bg-schuin.webp',
-  'spec-cv.webp', 'spec-leidingen.webp', 'spec-lekkages.webp',
-  'spec-riolering.webp', 'spec-sanitair.webp', 'spec-vloerverwarming.webp',
-  'gallery-1.webp', 'gallery-2.webp', 'gallery-3.webp',
-  'gallery-4.webp', 'gallery-5.webp', 'gallery-6.webp',
-  'blog-cv-onderhoud-hero.webp', 'blog-lekkage-opsporen-hero.webp', 'blog-verstoppingen-voorkomen-hero.webp',
+  'hero-elektra.webp',
+  'hero-bg.webp',
+  'og-image.webp',
+  'configurator/meterkast-bg-hout.webp',
+  'configurator/meterkast-bg-modern.webp',
+  'configurator/laadpaal-bg-rood.webp',
+  'configurator/laadpaal-bg-donker.webp',
 ];
-const RAW_BASE = 'https://raw.githubusercontent.com/mrevergreen95/v17-dakconfigurator/main/public/';
+const RAW_BASE = 'https://raw.githubusercontent.com/mrevergreen95/elektraconfigurator/main/public/';
 
 async function healCorruptedWebps() {
   const fs = await import('node:fs/promises');
@@ -69,7 +69,7 @@ try {
     await compress(file, maxWidth, quality);
   }
   const files = await (await import('node:fs/promises')).readdir(publicDir);
-  for (const file of files.filter((f) => /^(spec-|gallery-|blog-.*-hero)/.test(f) && f.endsWith('.webp'))) {
+  for (const file of files.filter((f) => /^(spec-|gallery-)/.test(f) && f.endsWith('.webp'))) {
     await compress(file, specConfig.maxWidth, specConfig.quality);
   }
 } catch (err) {

@@ -2,44 +2,15 @@
 
 ## Product intent & audience
 
-- Bedrijfswebsite voor **ABC Loodgieter** (abcloodgieter.nl), loodgietersbedrijf in Heerlen (Parkstad, Limburg). Site-taal: Nederlands. Doel: leads via aanvraagformulier, bellen en WhatsApp; nadruk op lokale SEO en 24/7 spoedservice.
-- Diensten in 5 categorieën (Lekkages & Spoed 24/7; Verstoppingen & Riolering incl. camera-inspectie; Water- & Gasleidingen; CV-ketel & Verwarming; Sanitair & Badkamer); 6 specialisaties als uitgelichte "flagship"-pagina's.
-- Contact: telefoon 0612342596, e-mail info@absloodgieter.nl (mogelijke typfout t.o.v. domein), vestiging Heerlen. Review-pagina op /review.
-- Geen prijzen op de site; copy richt zich op vakmanschap, snelheid en maatwerkoffertes.
-- **Interactieve multi-stap configurator** met twee flows: **Dakkapel** (7 stappen: situatie → dakconstructie → breedte/ruimte → materiaal & kleur → binnenafwerking & beglazing → comfortopties → contact) en **Dakrenovatie** (6 stappen: daktype → materiaal → oppervlakte → PIR-isolatie → extra werkzaamheden → contact), met gestructureerde overzichtskaart + "Gewenste uitvoertermijn"-selector op de contact-stap.
+- Showcase- en leadgeneratie-platform **ElektraConfigurator** voor het vervangen en uitbreiden van groepenkasten (1-fase & 3-fase NEN 1010 met zegelrecht) en het leveren/installeren van slimme laadpalen voor thuis en zakelijk/lease in Nederland.
+- Doel: hoog-converterende interactieve 2.5D visuele productconfigurator in de Hero op desktop en mobiel, gekoppeld aan de bestaande Webdash Cloudflare Worker lead-router, WhatsApp-bevestiging en telefoonknoppen.
+- Twee visuele configurator-flows:
+  1. **Flow A — Groepenkast samenstellen** (op `/configurator/meterkast-bg-hout.webp` en `/configurator/meterkast-bg-modern.webp`): huidige situatie → gewenste aansluiting (3-fase, 1-fase voorbereid op 3-fase, 1-fase, controle via foto) → aantal gewone groepen (4–6, 7–8, 10–12, 14–16+ dubbele kast) → zware verbruikers (inductie, laadpaal-groep, zonnepanelen, warmtepomp, thuisbatterij, reservegroep) → merkvoorkeur (Hager Vision, ABB Hafonorm, Eaton Holec, EMAT KEMA-KEUR) → extra beveiliging & werkzaamheden (SPD overspanningsbeveiliging, DIN-rail stopcontact, beltrafo, Perilex keukenlijn, aarding & NEN 1010 meetrapport) → overzicht, termijn, meterkast-foto upload & V17 contact.
+  2. **Flow B — Laadpaal & Meterkast** (op `/configurator/laadpaal-bg-rood.webp` en `/configurator/laadpaal-bg-donker.webp` met vaste oprit-vloerlijn exact op `y = 370` in `viewBox="0 0 800 450"`): type laadoplossing (thuis 11/22kW, zakelijk/lease met verrekening, eigen laadpaal installeren) → montageplek (wandmontage gevel vs. vrijstaande laadzuil), vaste kabel vs. socket & kleur → kabellengte & graafwerk vanaf meterkast (tot 5m, 5–15m, 15–30+m) → meterkast-aanpassing & Dynamic Load Balancing (P1 slimme meter, UTP-datakabel, RVS kabelhouder) → overzicht, termijn, foto-upload & V17 contact.
+  3. **Snel-kaart**: 24/7 stroomstoring, spoed of direct foto van huidige meterkast meesturen.
 
-## Brand personality & voice
+## Technical guardrails
 
-- Vakmanschap, betrouwbaarheid, snelheid; zakelijk maar benaderbaar, Nederlands.
-- "Loodgieter Heerlen" als zoekwoord-accent in hero-kop.
-- Beeldstijl: mensenloze vakwerk- en materiaalfotografie; typografisch merklogo + favicon (geen logo aangeleverd).
-
-## Visual design & UX direction
-
-- Hero met langzaam inzoomende vakwerkfoto, meerstaps aanvraagformulier in de hero (desktop rechts, mobiel onder tekst).
-- Vaste mobiele actiebalk (Bellen + Offerte) na hero-scroll; zwevende contactbel op desktop; donkere USP-strip over de hero.
-- Specialisatiekaarten, bento-dienstenraster (inklapbaar), galerij-carrousel, blogoverzicht.
-- Werkgebied: interactieve Leaflet-kaart (CartoDB-tiles, geen API-keys), merkspeld op Heerlen + spelden op 14 kernen, aanrijtijd-badges, klik op speld → plaatspagina; **geen postcode-invoer bij de kaart**; lazy-load.
-- WhatsApp-interceptor: eerst naam + 06-nummer als lead vastleggen, daarna één-tik WhatsApp-bevestiging.
-- Dienstpagina's: sticky aanvraagformulier (desktop), formulier in content (mobiel), inhoudsopgave, FAQ-accordion. 15 plaatspagina's met hyperlokale content en ingebedde kaart.
-- **Configurator-UX (studio-stage)**: start-scherm met tegels (Dakkapel "3D Studio"-badge, Dak "ISDE"-badge) + "Lekkage/reparatie/terugbel"-kaart. Live stage met spec-pill, dynamische badges ("✓ ISDE-voordeel" bij PIR), en bottom bar: bij dakkapel 5 quick-preview kleurcirkels (Antraciet, Wit, Crème, Zwart, Houtlook) + live spec-tag; bij dak live breadcrumb (daktype, m², isolatie). Single-choice stappen auto-advanced direct; multi-select chips togglen merk-border + vinkje. Prijs-badges (Basis / + € x) alleen zichtbaar bij `showConfiguratorPrices`. Contact-stap: overzichtskaart met 48px thumbnail, chip-lijst, richtprijs-bandbreedte (97–105% afgerond) en 4-pill uitvoertermijn-selector.
-
-## Decisions, constraints & rationale
-
-- Stack: **Astro v5 + Tailwind v4**, volledig statisch, geen database; UI via Lucide-iconen; `@/`-alias per .bolt/prompt (niet herhaald).
-- Leads via bestaande Webdash webhook-router naar portal + notificaties; formulier comprimeert foto's in de browser, met offline-herstel, foutafhandeling, honeypot, floating labels, 3-block progressive disclosure, callback-flow, 3-button success en reset — allemaal behouden in de configurator.
-- **Configurator is image-based (geen Three.js)**: 7 studio-PNG's in `/configurator/` (dk-antraciet, dk-wit, dk-zwart, dk-creme, dk-hout, dak-plat, dk-schuin), allemaal ge-preload voor flicker-vrije wissels. Mapping: dakkapel per uitvoering; `dk-creme` krijgt inline `scaleX(-1)` voor consistente 3/4-oriëntatie. Dak: "Plat dak" en "Garage/schuur/overkapping" → `dak-plat(1).png` (echte bestandsnaam); "Schuin pannendak" en "Combinatie" → `dk-schuin.png`. Three.js uit package.json verwijderd.
-- **Prijsschakelaar**: `company.showConfiguratorPrices` bepaalt of alle bedragen zichtbaar zijn. Dak-totaal = m²-midpoint × (materiaalRate + isolatieRate) + extra's, getoond als afgeronde bandbreedte (97–105%).
-- Configuratie via `state.vraagN_*`-velden + volledige specificatie-samenvatting vooraan in `omschrijving` in `buildPayload()`; samenvatting + richtprijs ook in het WhatsApp-bevestigingsbericht.
-- SEO: unieke pagina per dienst en plaats; kruisverwijzingen; structured data (LocalBusiness, BreadcrumbList, FAQPage); dynamische sitemap, robots.txt, canonicals, LCP-preload. Blog-engine met 3-4 seed-artikelen; statische pagina's: Contact, Over Ons, Privacy (AVG), Voorwaarden, /review.
-- Build van alle 49 pagina's geslaagd; bundel geverifieerd op prijsengine, studio-header, RAL-namen, renders en WhatsApp-direct-knop.
-
-## Open questions & assumptions
-
-- E-mailadres: info@absloodgieter.nl vs. info@abcloodgieter.nl (vermoedelijke typfout).
-- Apart WhatsApp-nummer of gewoon 0612342596?
-- Merkkleurrichting nog niet gekozen (donkerblauw + oranje vs. klassiek loodgieters-blauw).
-- Openingstijden onbekend; assumptie "24/7 bereikbaar" tot gebruiker iets anders meldt.
-- Google-review-URL en Telegram-ID ontbreken; velden blijven leeg tot aangeleverd.
-- Aanrijtijden op kaart zijn zone-aannames; wachten op correcte tijden per plaats.
-- Status `showConfiguratorPrices` (aan/uit) en de image-based configurator nog niet door gebruiker visueel gevalideerd.
+- Stack: Astro v5 + Tailwind CSS v4 (`@tailwindcss/vite`), pure Vanilla JS & parametrische 2.5D SVG over `16:9` WebP achtergronden in `public/configurator/`.
+- Prijzen geregeld via `company.showConfiguratorPrices` in `src/lib/data.ts` (standaard `false` voor B2B-demo's, volledig werkende bandbreedteberekening wanneer `true`), en laadpaal-tegel schakelbaar via `company.enableLaadpaalFlow` (standaard `true`).
+- Behoud de Webdash webhook payload (`portal_url`, `address`, `straat`, `fax_number` honeypot, Canvas foto-compressie, 3-bloks progressive disclosure en directe WhatsApp samenvatting op het bedanktscherm).
