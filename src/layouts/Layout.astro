@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'DakConfigurator: 24/7 spoedservice voor dakkapellen, dakrenovatie en dakbedekking. Vakwerk met garantie.',
+  description = 'ElektraConfigurator: stel online uw nieuwe 1-fase of 3-fase groepenkast en slimme laadpaal samen inclusief NEN 1010 montage, doormeten en garantie.',
   keywords = company.defaultKeywords,
   ogImage = '/og-image.webp',
   preloadImage,
@@ -47,7 +47,7 @@ const schemaGraph: Record<string, unknown>[] = [
     name: company.name,
     image: fullOgImage,
     url: company.domain,
-    telephone: '+31612416931',
+    telephone: company.phoneLink.replace('tel:', ''),
     email: company.email,
     priceRange: '$$',
     address: {
