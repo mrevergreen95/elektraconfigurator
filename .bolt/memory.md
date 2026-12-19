@@ -1,16 +1,39 @@
-# Project memory
+# ElektraConfigurator — projectgeheugen
 
-## Product intent & audience
+## Product & doel
+- Leadgen-site (Astro v5 + Tailwind v4, volledig statisch) voor NEN 1010 groepenkasten (1-fase & 3-fase), meterkast-uitbreidingen en slimme EV-laadpalen in Nederland.
+- Kern: interactieve 2.5D visuele configurator in de hero (desktop + mobiel), gekoppeld aan Webdash Cloudflare Worker lead-router, WhatsApp-bevestiging en belknoppen.
 
-- Showcase- en leadgeneratie-platform **ElektraConfigurator** voor het vervangen en uitbreiden van groepenkasten (1-fase & 3-fase NEN 1010 met zegelrecht) en het leveren/installeren van slimme laadpalen voor thuis en zakelijk/lease in Nederland.
-- Doel: hoog-converterende interactieve 2.5D visuele productconfigurator in de Hero op desktop en mobiel, gekoppeld aan de bestaande Webdash Cloudflare Worker lead-router, WhatsApp-bevestiging en telefoonknoppen.
-- Twee visuele configurator-flows:
-  1. **Flow A — Groepenkast samenstellen** (op `/configurator/meterkast-bg-hout.webp` en `/configurator/meterkast-bg-modern.webp`): huidige situatie → gewenste aansluiting (3-fase, 1-fase voorbereid op 3-fase, 1-fase, controle via foto) → aantal gewone groepen (4–6, 7–8, 10–12, 14–16+ dubbele kast) → zware verbruikers (inductie, laadpaal-groep, zonnepanelen, warmtepomp, thuisbatterij, reservegroep) → merkvoorkeur (Hager Vision, ABB Hafonorm, Eaton Holec, EMAT KEMA-KEUR) → extra beveiliging & werkzaamheden (SPD overspanningsbeveiliging, DIN-rail stopcontact, beltrafo, Perilex keukenlijn, aarding & NEN 1010 meetrapport) → overzicht, termijn, meterkast-foto upload & V17 contact.
-  2. **Flow B — Laadpaal & Meterkast** (op `/configurator/laadpaal-bg-rood.webp` en `/configurator/laadpaal-bg-donker.webp` met vaste oprit-vloerlijn exact op `y = 370` in `viewBox="0 0 800 450"`): type laadoplossing (thuis 11/22kW, zakelijk/lease met verrekening, eigen laadpaal installeren) → montageplek (wandmontage gevel vs. vrijstaande laadzuil), vaste kabel vs. socket & kleur → kabellengte & graafwerk vanaf meterkast (tot 5m, 5–15m, 15–30+m) → meterkast-aanpassing & Dynamic Load Balancing (P1 slimme meter, UTP-datakabel, RVS kabelhouder) → overzicht, termijn, foto-upload & V17 contact.
-  3. **Snel-kaart**: 24/7 stroomstoring, spoed of direct foto van huidige meterkast meesturen.
+## Configurator-flows (LeadForm.astro)
+### Flow A — Groepenkast: 6 stappen, 100% puur technisch & merkneutraal
+- Stappen: `0` → `gk_1` (huidige situatie) → `gk_2` (aansluiting; bepaalt `fase: '3F' | '1F3F' | '1F'`) → `gk_3` (aantal groepen; bepaalt `groepenCount` + `als`) → `gk_4` (grootverbruikers, multi-select) → `gk_5` (beveiliging & montage-opties, multi-select, `data-final="groepenkast"` + `data-gk-standaard`) → `contact`.
+- Voortgang: gk_1=16%, gk_2=32%, gk_3=48%, gk_4=64%, gk_5=78%, contact=86% → 92% (blok 2 open) → 97% (blok 3 open). Labels "Stap N van 6".
+- Terug-pad: `['0', 'gk_1', 'gk_2', 'gk_3', 'gk_4', 'gk_5', 'contact']`; `lastConfigStep = 'gk_5'`. Er is géén gk_6/merk-stap meer.
+- Frontmatter-lijsten: uitsluitend `gkSituaties`, `gkAansluitingen`, `gkGroepen`, `gkZwaar`, `gkExtras`. Lijst `gkMerken` is verwijderd.
+- `gk`-state: 8 velden — `situatie, aansluiting, fase, groepen, groepenCount, als, zwaar, extras` (geen merk/merkCode/wandBg).
+- Vaste kaststijl `GK_MERK_NEUTRAL = { shell: '#F4F6F8', frame: '#CBD5E1', accent: '#1E40AF' }`; vaste backplate `/configurator/meterkast-bg-hout.webp` in `buildGroepenkastSVG()`.
+- SVG: KEMA-KEUR-label op kast 0 (witte pill 68×15, tekst in `#1E40AF`); DIN-rail onderzijde effen `#1E293B`; live badge `${fase} • ${groepenCount} gr. • ${als}× 30mA ALS${+N zwaar}`; linksonder `NEN 1010 • groepen-Range • fase-omschrijving`; géén merkbalken meer.
+- Studio-onderbalk: `[data-studio-gk-bar]` met `data-studio-gk-spec` (bv. `3-Fase (400V) • 8 groepen • 2× 30mA ALS • +1 grootverbruiker`) + emerald badge `✓ KEMA-KEUR • NEN 1010 & Zegelrecht`; alleen zichtbaar bij `isGk`. `[data-studio-lp-bar]`/`[data-studio-lp-toggle]` uitsluitend bij laadpaal.
+- Webdash-vragen: vraag1 = `Situatie & Aansluiting`, vraag2 = `Groepen & Grootverbruikers`, vraag3 = `Beveiliging & Montage-opties` (fallbacks: `Standaard huishouden` / `Standaard NEN 1010 basisuitvoering`).
+- Stap 0-subtitel groepenkast-tile: `1- & 3-Fase • Kookgroep • NEN 1010`.
 
-## Technical guardrails
+### Flow B — Laadpaal (onaangetast laten)
+- `lp_1` (optie incl. zakelijk/lease & eigen paal) → `lp_2` (montage/kabeltype/kleur) → `lp_3` (kabellengte & graafwerk) → `lp_4` (meterkast + Dynamic Load Balancing, `data-final="laadpaal"`) → `contact`.
+- `lp`-state: `optie, montage, kabeltype, kleur, afstand, meters, meterkast, extra, gevelBg`; vaste oprit-vloerlijn `yFloor = 370` in `viewBox="0 0 800 450"`; LED-halo `#10b981` (LB) vs `#38bdf8`; MID/RFID-badge zakelijk; gevel-keuze rood/donker.
 
-- Stack: Astro v5 + Tailwind CSS v4 (`@tailwindcss/vite`), pure Vanilla JS & parametrische 2.5D SVG over `16:9` WebP achtergronden in `public/configurator/`.
-- Prijzen geregeld via `company.showConfiguratorPrices` in `src/lib/data.ts` (standaard `false` voor B2B-demo's, volledig werkende bandbreedteberekening wanneer `true`), en laadpaal-tegel schakelbaar via `company.enableLaadpaalFlow` (standaard `true`).
-- Behoud de Webdash webhook payload (`portal_url`, `address`, `straat`, `fax_number` honeypot, Canvas foto-compressie, 3-bloks progressive disclosure en directe WhatsApp samenvatting op het bedanktscherm).
+### Gedeeld
+- `snel_contact`-flow (24/7 stroomstoring/spoed/foto) met eigen honeypot en validatie.
+- Progressieve contact-stap: 3 blokken (`lf-collapse` + `is-open`), `checkBlocks()` stuurt 92%/97%.
+- `fax_number` honeypot, Canvas foto-compressie (max 1200px, JPEG 0.75), localStorage offline queue + `flushQueue()`, WhatsApp-bevestiging op success-scherm.
+
+## data.ts / index.astro (merkneutraal)
+- 2e USP: `KEMA-KEUR Componenten — Gecertificeerd A-merk schakelmateriaal met 10 jaar garantie op kast en montage.`
+- `defaultKeywords`: `groepenkast vervangen, meterkast configurator, 3-fase groepenkast inclusief montage, laadpaal laten plaatsen, kookgroep inductie, aardlekschakelaar 30mA, elektricien NEN 1010`.
+- Meta description + béiéde hero-checklists: `KEMA-KEUR A-merk componenten — inclusief hoofdschakelaar, 30mA aardlek & zegelrecht`.
+
+## Assets & tooling
+- `public/hero-elektra.webp`, `public/configurator/{meterkast-bg-hout,meterkast-bg-modern,laadpaal-bg-rood,laadpaal-bg-donker}.webp`; compressie via `scripts/compress-images.mjs`.
+- Company: `showConfiguratorPrices: false`, `enableLaadpaalFlow: true`, Utrecht + regio, dynamische telefoonlink.
+
+## Open questions & assumptions
+- `meterkast-bg-modern.webp` is nog niet in gebruik (vaste hout-backplate per specificatie); mogelijk later als optie terugbrengen.
